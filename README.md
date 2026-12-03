@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Gappalicious
 
-## Getting Started
+A responsive Next.js landing page for Gappalicious, a Pakistani street-food startup serving chocolate-filled gol gappa. The site uses the App Router, TypeScript, Tailwind CSS, Framer Motion and Lucide icons; orders are assembled client-side and handed off to WhatsApp.
 
-First, run the development server:
+## Run locally
+
+1. Install Node.js 20.9 or later.
+2. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Copy `.env.example` to `.env.local` and replace its placeholder values.
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+   Visit [http://localhost:3000](http://localhost:3000).
+
+Run the production checks with:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Edit the site content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Most business copy, menu details, prices, FAQ answers, delivery areas, social links and sample testimonials live in [`src/data/site.ts`](./src/data/site.ts).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Set `NEXT_PUBLIC_WHATSAPP_NUMBER` in `.env.local` using the international country code and digits only (for example `923001234567`). The app has an obvious placeholder fallback; replace it before launch.
+- Update the Instagram, TikTok and Facebook URLs in `site.social`.
+- Change the confirmed Classic Chocolate Box price in `site.products`.
+- Replace the shared `PRICE_TODO` constant once the Premium Upgrade and Gift Box prices are confirmed. Both currently display `Rs XXX`.
+- Replace the delivery-area and payment-method TODO copy with confirmed details.
+- Testimonials are explicitly marked as samples. Replace them with real, approved feedback before launch.
+- Update `.env.local`'s `NEXT_PUBLIC_SITE_URL` (and deployment environment variables) to the live canonical origin. This feeds metadata, sitemap and robots output.
 
-## Learn More
+## Add product photos
 
-To learn more about Next.js, take a look at the following resources:
+Drop optimized images into `public/images/` using these names:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `hero.jpg`
+- `product-1.jpg` through `product-6.jpg`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The `ProductImage` component first tries each image and presents a branded inline SVG illustration if the file is absent. Image paths are set in `site.products` and can be changed there. Keep product photography sized for its card and hero placement; Next.js will serve it through `next/image`.
 
-## Deploy on Vercel
+The original `public/images/logo.png` referenced in the brief was not present in the supplied workspace. A small branded SVG fallback is provided at `public/images/logo.svg`; replace it or add the original logo at its expected PNG path when available. It is only displayed at small logo sizes.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy to Vercel
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push the project to a Git provider and import it into Vercel.
+2. Set `NEXT_PUBLIC_WHATSAPP_NUMBER` and `NEXT_PUBLIC_SITE_URL` in the Vercel project environment variables for Preview and Production.
+3. Deploy with the default Next.js build settings. Vercel runs `npm run build`.
+4. Before launch, replace all business TODO placeholders and test ordering/social links on the deployed domain.
+
+## Content that must be confirmed before launch
+
+- WhatsApp phone number and display formatting.
+- Premium Upgrade and Gift Box prices (`PRICE_TODO`).
+- Actual delivery areas and accepted payment methods.
+- Canonical production website URL.
+- Social profile URLs, if the configured handles differ from `@gappalicious`.
+- Real testimonials and approved product photos.
+- Original brand logo asset (the expected PNG was not in the supplied workspace).

@@ -1,9 +1,16 @@
 export const PRICE_TODO = "Rs XXX";
 
+// TODO: Replace the fallback number before launch.
 const whatsappFallback = "923000000000";
+const prices = {
+  classic: "Rs 350",
+  premium: PRICE_TODO,
+  gift: PRICE_TODO,
+  bulk: "Request a quote",
+};
 
 export const site = {
-  businessName: "Gapplicious",
+  businessName: "Gappalicious",
   tagline: "Desi Crunch, Chocolaty Punch!",
   description:
     "A new twist on traditional gol gappa: crispy shells, creamy chocolate, premium almonds, cashews and pistachios.",
@@ -11,17 +18,13 @@ export const site = {
     process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") ||
     whatsappFallback,
   whatsappDisplay: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "TODO: add WhatsApp number",
+  // TODO: verify these profile URLs before launch.
   social: {
     instagram: "https://www.instagram.com/gappalicious/",
     tiktok: "https://www.tiktok.com/@gappalicious",
     facebook: "https://www.facebook.com/gappalicious",
   },
-  prices: {
-    classic: "Rs 350",
-    premium: PRICE_TODO,
-    gift: PRICE_TODO,
-    bulk: "Request a quote",
-  },
+  prices,
   navigation: [
     { label: "Why Us", href: "#why-us" },
     { label: "How It's Made", href: "#how-its-made" },
@@ -86,7 +89,7 @@ export const site = {
     {
       id: "classic",
       name: "Classic Chocolate Box",
-      price: "Rs 350",
+      price: prices.classic,
       detail: "A crowd-favourite box of crispy shells and creamy chocolate.",
       image: "/images/product-1.jpg",
       popular: true,
@@ -95,7 +98,7 @@ export const site = {
     {
       id: "premium",
       name: "Premium Upgrade",
-      price: PRICE_TODO,
+      price: prices.premium,
       detail: "Extra dry fruit with your choice of flavour and toppings.",
       image: "/images/product-2.jpg",
       popular: false,
@@ -104,7 +107,7 @@ export const site = {
     {
       id: "gift",
       name: "Gift Box",
-      price: PRICE_TODO,
+      price: prices.gift,
       detail: "A customised gift box in a size that suits your occasion.",
       image: "/images/product-3.jpg",
       popular: false,
@@ -113,7 +116,7 @@ export const site = {
     {
       id: "bulk",
       name: "Party & Event Bulk Orders",
-      price: "Request a quote",
+      price: prices.bulk,
       detail: "Make your gathering extra memorable with a batch to share.",
       image: "/images/product-4.jpg",
       popular: false,
@@ -143,7 +146,7 @@ export const site = {
   ],
   faqs: [
     {
-      question: "What is inside a Gapplicious gol gappa?",
+      question: "What is inside a Gappalicious gol gappa?",
       answer:
         "A crisp gol gappa shell filled with creamy chocolate and premium almonds, cashews and pistachios. Contains nuts; please tell us about allergies before ordering.",
     },

@@ -7,14 +7,12 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUp,
+  Camera,
   Check,
   ChevronDown,
-  Clock3,
-  Facebook,
   Flame,
   Gift,
   Heart,
-  Instagram,
   MapPin,
   Menu,
   MessageCircle,
@@ -40,9 +38,12 @@ import {
   useRef,
   useState,
   type FormEvent,
+  type PointerEvent,
   type ReactNode,
 } from "react";
 import { site, whatsappLink } from "@/data/site";
+
+const copyrightYear = new Date().getFullYear();
 
 const icons = {
   sparkles: Sparkles,
@@ -179,6 +180,25 @@ function GolGappaIllustration({ className = "" }: { className?: string }) {
   );
 }
 
+function NutIllustration({ kind, className = "" }: { kind: "almond" | "cashew" | "pistachio"; className?: string }) {
+  const fill = kind === "pistachio" ? "#6C8A4F" : kind === "cashew" ? "#D5A66F" : "#A86842";
+  return (
+    <svg viewBox="0 0 42 42" className={className} aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
+      {kind === "cashew" ? (
+        <>
+          <path d="M10 27C5 17 10 8 20 9c8 1 11 8 8 14-2 4-6 7-5 11" stroke={fill} strokeWidth="10" strokeLinecap="round" />
+          <path d="M10 25c-1-7 3-11 8-11" stroke="#F2D7B3" strokeWidth="2" strokeLinecap="round" />
+        </>
+      ) : (
+        <>
+          <path d={kind === "almond" ? "M4 23C8 11 18 5 31 8c5 13 0 24-12 28C9 32 5 28 4 23Z" : "M5 22C11 9 23 5 36 11c-2 15-11 25-25 26L5 22Z"} fill={fill} />
+          <path d={kind === "almond" ? "M9 25c5-8 12-12 21-14" : "M11 29c7-8 13-12 22-15"} stroke={kind === "almond" ? "#E3B18D" : "#A8BB77"} strokeWidth="2.5" strokeLinecap="round" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 export function ProductImage({
   src,
   alt,
@@ -224,7 +244,7 @@ function useParallax() {
   const x = useSpring(targetX, { stiffness: 80, damping: 22, mass: 0.6 });
   const y = useSpring(targetY, { stiffness: 80, damping: 22, mass: 0.6 });
 
-  function move(event: React.PointerEvent<HTMLDivElement>) {
+  function move(event: PointerEvent<HTMLDivElement>) {
     if (reduceMotion || event.pointerType !== "mouse") return;
     const bounds = event.currentTarget.getBoundingClientRect();
     targetX.set(((event.clientX - bounds.left) / bounds.width - 0.5) * 12);
@@ -261,26 +281,27 @@ function HeroVisual() {
       </motion.div>
       <motion.div
         className="relative z-10 h-[76%] w-[76%]"
-        style={{ x: parallax.x, y: parallax.y }}
         animate={reduceMotion ? undefined : { y: [0, -9, 0], rotate: [0, 1.2, 0] }}
         transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
       >
-        <ProductImage
-          src="/images/hero.jpg"
-          alt="Chocolate-filled gol gappa with premium almonds, cashews and pistachios"
-          priority
-          className="h-full w-full rounded-[42%] bg-tan/30"
-        />
-        <div className="pointer-events-none absolute -right-4 top-[16%] rounded-full border border-white/80 bg-white/80 px-3 py-2 text-xs font-semibold text-choco-900 shadow-card backdrop-blur">
-          <span className="mr-1 text-gold">✦</span> Sweet little surprise
-        </div>
+        <motion.div className="relative h-full w-full" style={{ x: parallax.x, y: parallax.y }}>
+          <ProductImage
+            src="/images/hero.jpg"
+            alt="Chocolate-filled gol gappa with premium almonds, cashews and pistachios"
+            priority
+            className="h-full w-full rounded-[42%] bg-tan/30"
+          />
+          <div className="pointer-events-none absolute -right-4 top-[16%] rounded-full border border-white/80 bg-white/80 px-3 py-2 text-xs font-semibold text-choco-900 shadow-card backdrop-blur">
+            <span className="mr-1 text-gold">✦</span> Sweet little surprise
+          </div>
+        </motion.div>
       </motion.div>
       <motion.div
         className="absolute left-[5%] top-[25%] z-20 rounded-2xl border border-white/70 bg-white/85 p-3 shadow-card backdrop-blur"
         animate={reduceMotion ? undefined : { y: [0, -8, 0], rotate: [-4, -2, -4] }}
         transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
       >
-        <span className="block text-lg" aria-hidden="true">🥜</span>
+        <NutIllustration kind="almond" className="mb-1 h-6 w-6" />
         <span className="text-[10px] font-bold text-choco-900">Nutty joy</span>
       </motion.div>
       <motion.div
@@ -288,8 +309,22 @@ function HeroVisual() {
         animate={reduceMotion ? undefined : { y: [0, 7, 0], rotate: [3, 5, 3] }}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
       >
-        <span className="block text-lg" aria-hidden="true">🍫</span>
+        <span className="mb-1 block h-6 w-6 rounded-b-full rounded-t-md bg-choco-900 shadow-[inset_0_3px_0_#8a5438]" aria-hidden="true" />
         <span className="text-[10px] font-bold text-choco-900">Choco-loaded</span>
+      </motion.div>
+      <motion.div
+        className="absolute right-[13%] top-[30%] z-20"
+        animate={reduceMotion ? undefined : { y: [0, -6, 0], rotate: [8, 2, 8] }}
+        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 0.7 }}
+      >
+        <NutIllustration kind="cashew" className="h-9 w-9 drop-shadow-md" />
+      </motion.div>
+      <motion.div
+        className="absolute bottom-[8%] left-[28%] z-20"
+        animate={reduceMotion ? undefined : { y: [0, 5, 0], rotate: [-12, -6, -12] }}
+        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.2 }}
+      >
+        <NutIllustration kind="pistachio" className="h-8 w-8 drop-shadow-md" />
       </motion.div>
       <span className="absolute right-[12%] top-[12%] text-2xl text-gold/80" aria-hidden="true">✦</span>
       <span className="absolute bottom-[13%] left-[14%] text-xl text-gold/80" aria-hidden="true">✧</span>
@@ -333,7 +368,7 @@ function Navbar() {
       className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
         scrolled
           ? "border-tan/60 bg-cream/90 shadow-[0_4px_22px_rgba(62,36,21,.07)] backdrop-blur-xl"
-          : "border-transparent bg-cream/75 backdrop-blur-sm"
+          : "border-transparent bg-cream/55 backdrop-blur-sm"
       }`}
     >
       <nav
@@ -343,7 +378,7 @@ function Navbar() {
         <a href="#top" className="group flex shrink-0 items-center gap-2.5">
           <BrandMark />
           <span className="font-heading text-xl font-bold tracking-tight text-choco-900 sm:text-2xl">
-            Gapplicious<span className="text-gold">.</span>
+            Gappalicious<span className="text-gold">.</span>
           </span>
         </a>
         <div className="hidden items-center gap-5 xl:flex">
@@ -357,7 +392,7 @@ function Navbar() {
             </a>
           ))}
         </div>
-        <a href={whatsappLink("Hi Gapplicious! I'd love to place an order.")}
+        <a href={whatsappLink("Hi Gappalicious! I'd love to place an order.")}
           className="button-gold hidden min-h-11 items-center gap-2 px-4 py-2 text-sm sm:inline-flex"
           target="_blank"
           rel="noopener noreferrer"
@@ -399,7 +434,7 @@ function Navbar() {
             </a>
           ))}
           <a
-            href={whatsappLink("Hi Gapplicious! I'd love to place an order.")}
+            href={whatsappLink("Hi Gappalicious! I'd love to place an order.")}
             target="_blank"
             rel="noopener noreferrer"
             tabIndex={open ? 0 : -1}
@@ -416,18 +451,30 @@ function Navbar() {
 }
 
 function BrandMark() {
+  const [logoFailed, setLogoFailed] = useState(false);
   return (
     <span
       className="grid h-11 w-11 place-items-center overflow-hidden rounded-xl bg-choco-900 text-cream shadow-card"
       aria-hidden="true"
     >
-      <svg viewBox="0 0 44 44" className="h-full w-full" fill="none">
-        <path d="M8 25c0-8 6-14 14-14s14 6 14 14-6 13-14 13S8 32 8 25Z" fill="#E3CDBA" />
-        <path d="M10 24c4-3 8-5 13-5s9 2 12 5c-2 5-7 7-13 7s-10-2-12-7Z" fill="#3E2415" />
-        <path d="M18 5h8l-4 8-4-8Z" fill="#B8935A" />
-        <circle cx="13" cy="13" r="2" fill="#B8935A" />
-        <circle cx="32" cy="14" r="1.5" fill="#FFF9F5" />
-      </svg>
+      {!logoFailed ? (
+        <Image
+          src="/images/logo.png"
+          alt=""
+          width={44}
+          height={44}
+          className="h-full w-full object-contain"
+          onError={() => setLogoFailed(true)}
+        />
+      ) : (
+        <Image
+          src="/images/logo.svg"
+          alt=""
+          width={44}
+          height={44}
+          className="h-full w-full object-contain"
+        />
+      )}
     </span>
   );
 }
@@ -435,7 +482,7 @@ function BrandMark() {
 export function Marquee() {
   const phrase = "Crunchy  •  Chocolaty  •  Desi  •  Fresh  •  Giftable  •  ";
   return (
-    <div className="overflow-hidden bg-choco-900 py-4 text-gold" aria-label={phrase}>
+    <div className="overflow-hidden bg-choco-900 py-4 text-gold" role="img" aria-label="Crunchy. Chocolaty. Desi. Fresh. Giftable.">
       <div className="marquee-track flex w-max items-center" aria-hidden="true">
         {Array.from({ length: 8 }, (_, index) => (
           <span
@@ -467,7 +514,7 @@ export function ValueCard({
         <span className="grid h-12 w-12 place-items-center rounded-2xl bg-blush text-choco-900 transition-colors group-hover:bg-choco-900 group-hover:text-gold">
           <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
         </span>
-        <span className="font-heading text-sm text-taupe">{number}</span>
+        <span className="font-heading text-sm text-muted">{number}</span>
       </div>
       <h3 className="font-heading text-xl font-bold text-choco-900">{title}</h3>
       <p className="mt-3 text-sm leading-6 text-charcoal/70">{description}</p>
@@ -509,7 +556,7 @@ export function Timeline() {
                   <h3 className="mt-1 font-heading text-lg font-bold text-choco-900">{step.title}</h3>
                   <p className="mt-1 text-sm leading-6 text-charcoal/70">{step.description}</p>
                 </div>
-                <ArrowDownRight className="mt-3 hidden shrink-0 text-taupe sm:block" size={20} aria-hidden="true" />
+                <ArrowDownRight className="mt-3 hidden shrink-0 text-muted sm:block" size={20} aria-hidden="true" />
               </div>
             </motion.li>
           );
@@ -549,7 +596,7 @@ export function PriceCard({
         </div>
         <p className="mt-3 flex-1 text-sm leading-6 text-charcoal/70">{product.detail}</p>
         <a
-          href={whatsappLink(`Hi Gapplicious! I'm interested in the ${product.name}.`)}
+          href={whatsappLink(`Hi Gappalicious! I'm interested in the ${product.name}.`)}
           target="_blank"
           rel="noopener noreferrer"
           className={`mt-6 justify-center ${product.popular ? "button-primary" : "button-outline"}`}
@@ -581,19 +628,21 @@ export function DripDivider({ dark = false }: { dark?: boolean }) {
 
 function AnimatedCounter({
   value,
-  prefix = "",
-  suffix = "",
+  prefix,
+  suffix,
   label,
-}: (typeof site.stats)[number]) {
+}: {
+  value: number;
+  prefix?: string;
+  suffix?: string;
+  label: string;
+}) {
   const [count, setCount] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (reduceMotion) {
-      setCount(value);
-      return;
-    }
+    if (reduceMotion) return;
     const element = ref.current;
     if (!element) return;
     const observer = new IntersectionObserver(([entry]) => {
@@ -611,11 +660,12 @@ function AnimatedCounter({
     observer.observe(element);
     return () => observer.disconnect();
   }, [reduceMotion, value]);
+  const displayedCount = reduceMotion ? value : count;
 
   return (
     <div className="text-center">
       <span ref={ref} className="font-heading text-2xl font-bold text-choco-900 sm:text-3xl">
-        {prefix}{count}{suffix}
+        {prefix ?? ""}{displayedCount}{suffix ?? ""}
       </span>
       <span className="mt-1 block text-xs font-medium text-charcoal/60">{label}</span>
     </div>
@@ -683,8 +733,20 @@ function OrderForm() {
       return;
     }
 
+    const phoneDigits = phone.replace(/\D/g, "");
+    if (phoneDigits.length < 7 || phoneDigits.length > 15) {
+      setStatus("Please enter a phone number with 7 to 15 digits.");
+      const phoneInput = form.elements.namedItem("phone");
+      if (phoneInput instanceof HTMLInputElement) {
+        phoneInput.setCustomValidity("Enter between 7 and 15 digits.");
+        phoneInput.reportValidity();
+        phoneInput.setCustomValidity("");
+      }
+      return;
+    }
+
     const message = [
-      "Hi Gapplicious! I'd like to place an order.",
+      "Hi Gappalicious! I'd like to place an order.",
       `Name: ${name}`,
       `Phone: ${phone}`,
       `Box: ${box}`,
@@ -736,7 +798,7 @@ function OrderForm() {
           <textarea className="form-input min-h-24 resize-y" name="address" autoComplete="street-address" required maxLength={300} />
         </label>
         <label className="form-label sm:col-span-2">
-          Notes <span className="font-normal text-taupe">(optional)</span>
+          Notes <span className="font-normal text-muted">(optional)</span>
           <textarea className="form-input min-h-20 resize-y" name="notes" maxLength={500} placeholder="Allergies, customisation or delivery notes..." />
         </label>
       </div>
@@ -754,10 +816,10 @@ function OrderForm() {
 export function WhatsAppButton() {
   return (
     <a
-      href={whatsappLink("Hi Gapplicious! I'd love to place an order.")}
+      href={whatsappLink("Hi Gappalicious! I'd love to place an order.")}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with Gapplicious on WhatsApp"
+      aria-label="Chat with Gappalicious on WhatsApp"
       className="fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-[#1f9d55] text-white shadow-[0_8px_24px_rgba(31,157,85,.35)] transition hover:scale-105 hover:bg-[#178548] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:bottom-7 sm:right-7"
     >
       <MessageCircle size={25} aria-hidden="true" />
@@ -767,6 +829,7 @@ export function WhatsAppButton() {
 
 function ScrollToTop() {
   const [visible, setVisible] = useState(false);
+  const reduceMotion = useReducedMotion();
   useEffect(() => {
     const update = () => setVisible(window.scrollY > 450);
     update();
@@ -778,7 +841,7 @@ function ScrollToTop() {
   return (
     <button
       type="button"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      onClick={() => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" })}
       aria-label="Scroll to top"
       className="fixed bottom-[5.25rem] right-6 z-40 grid h-11 w-11 place-items-center rounded-full border border-tan bg-cream text-choco-900 shadow-card transition hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:bottom-[6rem] sm:right-8"
     >
@@ -790,11 +853,11 @@ function ScrollToTop() {
 function SocialLink({
   name,
   href,
-  icon: Icon,
+  icon,
 }: {
   name: string;
   href: string;
-  icon: typeof Instagram;
+  icon: ReactNode;
 }) {
   return (
     <a
@@ -804,7 +867,7 @@ function SocialLink({
       className="group rounded-3xl border border-tan/70 bg-white p-5 shadow-card transition hover:-translate-y-1 hover:shadow-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
     >
       <span className="mb-5 grid h-12 w-12 place-items-center rounded-2xl bg-blush text-choco-900 transition group-hover:bg-choco-900 group-hover:text-gold">
-        <Icon size={22} aria-hidden="true" />
+        {icon}
       </span>
       <span className="block font-heading text-lg font-bold text-choco-900">{name}</span>
       <span className="mt-1 block text-sm text-charcoal/60">@gappalicious</span>
@@ -812,10 +875,17 @@ function SocialLink({
   );
 }
 
+function FacebookMark() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor" aria-hidden="true">
+      <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.6-4.5 4.7v1.9h-3v3.2h3V21h3.9Z" />
+    </svg>
+  );
+}
+
 function Testimonials() {
   const [index, setIndex] = useState(0);
   const item = site.testimonials[index];
-  const reduceMotion = useReducedMotion();
   const entrance = useEntrance();
 
   function changeIndex(direction: number) {
@@ -832,7 +902,7 @@ function Testimonials() {
         <span className="text-4xl leading-none text-gold" aria-hidden="true">“</span>
         <p className="mx-auto mt-2 max-w-2xl font-heading text-xl leading-relaxed text-choco-900 sm:text-2xl">{item.quote}</p>
         <p className="mt-5 text-sm font-bold text-charcoal">{item.name}</p>
-        <p className="mt-1 text-xs text-taupe">{item.detail}</p>
+        <p className="mt-1 text-xs text-muted">{item.detail}</p>
       </motion.article>
       <div className="mt-5 flex items-center justify-center gap-4">
         <button
@@ -857,7 +927,7 @@ function Testimonials() {
       </div>
       <div className="mt-6 text-center">
         <a
-          href={whatsappLink("Hi Gapplicious! I'd like to share my feedback.")}
+          href={whatsappLink("Hi Gappalicious! I'd like to share my feedback.")}
           target="_blank"
           rel="noopener noreferrer"
           className="button-outline"
@@ -869,23 +939,18 @@ function Testimonials() {
   );
 }
 
-function LinkArrow() {
-  return <ArrowRight size={16} aria-hidden="true" />;
-}
-
 function SiteFooter() {
-  const year = new Date().getFullYear();
   return (
     <footer className="bg-[#2d1a11] text-cream">
       <div className="site-container grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr] md:py-16">
         <div>
           <a href="#top" className="inline-flex items-center gap-3">
             <BrandMark />
-            <span className="font-heading text-2xl font-bold">Gapplicious</span>
+            <span className="font-heading text-2xl font-bold">Gappalicious</span>
           </a>
           <p className="mt-4 max-w-xs text-sm leading-6 text-cream/70">{site.tagline}</p>
           <a
-            href={whatsappLink("Hi Gapplicious! I'd love to place an order.")}
+            href={whatsappLink("Hi Gappalicious! I'd love to place an order.")}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-gold hover:text-cream"
@@ -904,16 +969,16 @@ function SiteFooter() {
         <div>
           <h2 className="text-xs font-bold uppercase tracking-[.2em] text-gold">Follow along</h2>
           <div className="mt-4 flex gap-3">
-            <a className="social-icon" href={site.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Instagram size={18} /></a>
+            <a className="social-icon" href={site.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Camera size={18} /></a>
             <a className="social-icon" href={site.social.tiktok} target="_blank" rel="noopener noreferrer" aria-label="TikTok"><Music2 size={18} /></a>
-            <a className="social-icon" href={site.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><Facebook size={18} /></a>
+            <a className="social-icon" href={site.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><FacebookMark /></a>
           </div>
           <p className="mt-5 text-xs leading-5 text-cream/60">Find us on social, or message us to check delivery in your area.</p>
         </div>
       </div>
       <div className="border-t border-cream/15">
         <div className="site-container flex flex-col gap-2 py-4 text-xs text-cream/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} {site.businessName}. Made with a little crunch.</p>
+          <p>© {copyrightYear} {site.businessName}. Made with a little crunch.</p>
           <p>Contains nuts. Made fresh to order.</p>
         </div>
       </div>
@@ -949,7 +1014,7 @@ function Hero() {
             transition={reduceMotion ? undefined : { ...intro.transition, delay: 0.14 }}
             className="mt-5 font-heading text-[clamp(3.2rem,10vw,6.6rem)] font-bold leading-[.94] tracking-[-.055em] text-choco-900"
           >
-            Gapplicious<span className="text-gold">.</span>
+            Gappalicious<span className="text-gold">.</span>
           </motion.h1>
           <motion.p
             {...intro}
@@ -970,7 +1035,7 @@ function Hero() {
             transition={reduceMotion ? undefined : { ...intro.transition, delay: 0.4 }}
             className="mt-7 flex flex-wrap justify-center gap-3 md:justify-start"
           >
-            <a href={whatsappLink("Hi Gapplicious! I'd love to place an order.")} target="_blank" rel="noopener noreferrer" className="button-primary">
+            <a href={whatsappLink("Hi Gappalicious! I'd love to place an order.")} target="_blank" rel="noopener noreferrer" className="button-primary">
               Order now <ArrowRight size={17} aria-hidden="true" />
             </a>
             <a href="#menu" className="button-outline">
@@ -1013,7 +1078,7 @@ export default function LandingPage() {
         <Section id="why-us" className="bg-blush py-20 sm:py-24">
           <div className="site-container">
             <SectionHeading
-              eyebrow="The Gapplicious difference"
+              eyebrow="The Gappalicious difference"
               title="One bite. Whole new gol gappa story."
               description="Your desi favourite just got a deliciously unexpected, chocolatey makeover."
             />
@@ -1060,17 +1125,19 @@ export default function LandingPage() {
                 light
                 centered={false}
               />
-              <a href={whatsappLink("Hi Gapplicious! I'd like to enquire about a gift or event order.")} target="_blank" rel="noopener noreferrer" className="button-gold">
+              <a href={whatsappLink("Hi Gappalicious! I'd like to enquire about a gift or event order.")} target="_blank" rel="noopener noreferrer" className="button-gold">
                 Enquire on WhatsApp <ArrowRight size={17} aria-hidden="true" />
               </a>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <article className="rounded-3xl border border-white/15 bg-white/[.07] p-6">
+                <ProductImage src="/images/product-5.jpg" alt="Custom Gappalicious gift box photo placeholder" className="mb-5 h-32 w-full rounded-2xl bg-blush" />
                 <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gold/15 text-gold"><Gift size={22} aria-hidden="true" /></span>
                 <h3 className="mt-5 font-heading text-xl font-bold">Custom gift boxes</h3>
                 <p className="mt-2 text-sm leading-6 text-cream/70">A thoughtful, unexpected treat for birthdays, thank-yous and just-because moments.</p>
               </article>
               <article className="rounded-3xl border border-white/15 bg-white/[.07] p-6 sm:mt-10">
+                <ProductImage src="/images/product-6.jpg" alt="Gappalicious party and event order photo placeholder" className="mb-5 h-32 w-full rounded-2xl bg-blush" />
                 <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gold/15 text-gold"><Utensils size={22} aria-hidden="true" /></span>
                 <h3 className="mt-5 font-heading text-xl font-bold">Parties &amp; events</h3>
                 <p className="mt-2 text-sm leading-6 text-cream/70">University events, weddings, mehndi, office parties — bring a different kind of crunch.</p>
@@ -1108,7 +1175,7 @@ export default function LandingPage() {
               {site.orderChannels.map((channel, index) => (
                 <article key={channel.title} className="rounded-2xl border border-tan/70 bg-cream p-5">
                   <span className="mb-5 grid h-10 w-10 place-items-center rounded-xl bg-white text-gold shadow-sm">
-                    {index === 0 ? <Instagram size={19} /> : index === 1 ? <MessageCircle size={19} /> : index === 2 ? <MapPin size={19} /> : <Truck size={19} />}
+                    {index === 0 ? <Camera size={19} /> : index === 1 ? <MessageCircle size={19} /> : index === 2 ? <MapPin size={19} /> : <Truck size={19} />}
                   </span>
                   <h3 className="font-heading text-lg font-bold text-choco-900">{channel.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-charcoal/65">{channel.detail}</p>
@@ -1150,13 +1217,13 @@ export default function LandingPage() {
           <div className="site-container">
             <SectionHeading
               eyebrow="Follow the crunch"
-              title="A little Gapplicious in your feed."
-              description="Follow @gapplicious for new drops, behind-the-scenes bites and a little sweet inspiration."
+              title="A little Gappalicious in your feed."
+              description="Follow @gappalicious for new drops, behind-the-scenes bites and a little sweet inspiration."
             />
             <div className="mx-auto grid max-w-3xl gap-4 sm:grid-cols-3">
-              <SocialLink name="Instagram" href={site.social.instagram} icon={Instagram} />
-              <SocialLink name="TikTok" href={site.social.tiktok} icon={Music2} />
-              <SocialLink name="Facebook" href={site.social.facebook} icon={Facebook} />
+              <SocialLink name="Instagram" href={site.social.instagram} icon={<Camera size={22} aria-hidden="true" />} />
+              <SocialLink name="TikTok" href={site.social.tiktok} icon={<Music2 size={22} aria-hidden="true" />} />
+              <SocialLink name="Facebook" href={site.social.facebook} icon={<FacebookMark />} />
             </div>
             <div className="mt-8 rounded-3xl bg-gold px-6 py-7 text-center text-choco-900 sm:px-10">
               <p className="text-xs font-extrabold uppercase tracking-[.2em]">Ready, set, enter!</p>
@@ -1181,20 +1248,20 @@ export default function LandingPage() {
             </p>
           </div>
         </Section>
-        <section className="relative isolate overflow-hidden bg-choco-900 py-16 text-center sm:py-20">
+        <Section id="final-cta" className="relative isolate overflow-hidden bg-choco-900 py-16 text-center sm:py-20">
           <div className="absolute -left-12 top-1/2 h-52 w-52 -translate-y-1/2 rounded-full bg-gold/10 blur-3xl" aria-hidden="true" />
           <div className="absolute -right-10 top-0 h-48 w-48 rounded-full bg-white/5 blur-3xl" aria-hidden="true" />
           <div className="site-container relative">
             <p className="text-xs font-bold uppercase tracking-[.23em] text-gold">A little crunch goes a long way</p>
             <h2 className="mx-auto mt-4 max-w-3xl font-heading text-3xl font-bold leading-tight text-cream sm:text-5xl">Your taste buds called. They want the plot twist.</h2>
             <p className="mt-4 text-cream/70">{site.tagline}</p>
-            <a href={whatsappLink("Hi Gapplicious! I'd love to place an order.")} target="_blank" rel="noopener noreferrer" className="button-gold mt-7">
+            <a href={whatsappLink("Hi Gappalicious! I'd love to place an order.")} target="_blank" rel="noopener noreferrer" className="button-gold mt-7">
               Order now <ArrowRight size={17} aria-hidden="true" />
             </a>
-            <div className="pointer-events-none absolute -left-2 top-1/2 hidden -translate-y-1/2 text-3xl opacity-70 sm:block" aria-hidden="true">🥜</div>
-            <div className="pointer-events-none absolute -right-2 top-1/3 hidden text-3xl opacity-70 sm:block" aria-hidden="true">🌰</div>
+            <NutIllustration kind="almond" className="pointer-events-none absolute -left-2 top-1/2 hidden h-10 w-10 -translate-y-1/2 opacity-70 sm:block" />
+            <NutIllustration kind="cashew" className="pointer-events-none absolute -right-2 top-1/3 hidden h-10 w-10 opacity-70 sm:block" />
           </div>
-        </section>
+        </Section>
       </main>
       <SiteFooter />
       <WhatsAppButton />
