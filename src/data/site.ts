@@ -18,11 +18,10 @@ export const site = {
     process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") ||
     whatsappFallback,
   whatsappDisplay: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "TODO: add WhatsApp number",
-  // TODO: verify these profile URLs before launch.
   social: {
-    instagram: "https://www.instagram.com/gappalicious/",
+    instagram: "https://www.instagram.com/gappaliciouss/",
     tiktok: "https://www.tiktok.com/@gappalicious",
-    facebook: "https://www.facebook.com/gappalicious",
+    facebook: "https://www.facebook.com/profile.php?id=61597429910943",
   },
   prices,
   navigation: [
