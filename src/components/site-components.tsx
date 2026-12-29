@@ -286,7 +286,7 @@ function HeroVisual() {
       >
         <motion.div className="relative h-full w-full" style={{ x: parallax.x, y: parallax.y }}>
           <ProductImage
-            src="/images/hero.jpg"
+            src="/images/WhatsApp Image 2026-12-29 at 9.43.31 AM.jpeg"
             alt="Chocolate-filled gol gappa with premium almonds, cashews and pistachios"
             priority
             className="h-full w-full rounded-[42%] bg-tan/30"
@@ -586,10 +586,13 @@ export function PriceCard({
       )}
       <ProductImage
         src={product.image}
-        alt={`${product.name} product photo placeholder`}
+        alt={`${product.name} chocolate golgappas`}
         className="h-48 w-full bg-blush sm:h-52"
       />
       <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <p className="mb-2 text-[10px] font-extrabold uppercase tracking-[.18em] text-gold-dark">
+          {product.id === "classic" ? "Standard box" : "Premium box"}
+        </p>
         <div className="flex items-start justify-between gap-3">
           <h3 className="font-heading text-xl font-bold leading-tight text-choco-900">{product.name}</h3>
           <span className="shrink-0 rounded-full bg-blush px-3 py-1 text-xs font-bold text-choco-900">{product.price}</span>
@@ -1028,7 +1031,7 @@ function Hero() {
             transition={reduceMotion ? undefined : { ...intro.transition, delay: 0.32 }}
             className="mx-auto mt-4 max-w-lg text-base leading-7 text-charcoal/75 md:mx-0"
           >
-            A new twist on traditional gol gappa: crispy shells, creamy chocolate, premium dry fruits.
+            Every box has 6 chocolate-coated golgappas. A new twist on traditional gol gappa: crispy shells, creamy chocolate, premium dry fruits.
           </motion.p>
           <motion.div
             {...intro}
@@ -1105,8 +1108,8 @@ export default function LandingPage() {
           <div className="site-container">
             <SectionHeading
               eyebrow="Pick your happy"
-              title="A box for every kind of craving."
-              description="Start with the classic, make it extra, or bring a box to your next celebration."
+              title="Three flavours, six in every box."
+              description="Classic Choco Crunch is Rs 400. Coconut Dream and Royal Nutty are Rs 450 each."
             />
             <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
               {site.products.map((product) => <PriceCard key={product.id} product={product} />)}
@@ -1221,7 +1224,7 @@ export default function LandingPage() {
               description="Follow @gappalicious for new drops, behind-the-scenes bites and a little sweet inspiration."
             />
             <div className="mx-auto grid max-w-3xl gap-4 sm:grid-cols-3">
-              <SocialLink name="Instagram" href={site.social.instagram} icon={<Camera size={22} aria-hidden="true" />} />
+              <SocialLink name="Instagram · @gappaliciouss" href={site.social.instagram} icon={<Camera size={22} aria-hidden="true" />} />
               <SocialLink name="TikTok" href={site.social.tiktok} icon={<Music2 size={22} aria-hidden="true" />} />
               <SocialLink name="Facebook" href={site.social.facebook} icon={<FacebookMark />} />
             </div>

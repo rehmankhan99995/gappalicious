@@ -1,11 +1,8 @@
-export const PRICE_TODO = "Rs XXX";
-
-// TODO: Replace the fallback number before launch.
-const whatsappFallback = "923000000000";
+const whatsappFallback = "923111234567";
 const prices = {
-  classic: "Rs 350",
-  premium: PRICE_TODO,
-  gift: PRICE_TODO,
+  classic: "Rs 400",
+  premium: "Rs 450",
+  gift: "Rs 450",
   bulk: "Request a quote",
 };
 
@@ -17,7 +14,7 @@ export const site = {
   whatsappNumber:
     process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") ||
     whatsappFallback,
-  whatsappDisplay: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "TODO: add WhatsApp number",
+  whatsappDisplay: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "0311-12345678",
   social: {
     instagram: "https://www.instagram.com/gappaliciouss/",
     tiktok: "https://www.tiktok.com/@gappalicious",
@@ -87,39 +84,30 @@ export const site = {
   products: [
     {
       id: "classic",
-      name: "Classic Chocolate Box",
+      name: "Classic Choco Crunch",
       price: prices.classic,
-      detail: "A crowd-favourite box of crispy shells and creamy chocolate.",
-      image: "/images/product-1.jpg",
+      detail: "Crispy golgappa shells coated in milk chocolate and filled with creamy Dairy Milk-flavoured chocolate. Finished with chocolate chips, sprinkles and a syrup drizzle.",
+      image: "/images/WhatsApp Image 2026-12-29 at 9.43.31 AM.jpeg",
       popular: true,
       cta: "Order classic box",
     },
     {
       id: "premium",
-      name: "Premium Upgrade",
+      name: "Coconut Dream",
       price: prices.premium,
-      detail: "Extra dry fruit with your choice of flavour and toppings.",
-      image: "/images/product-2.jpg",
+      detail: "White chocolate coating with a light coconut filling. Topped with crushed coconut, white chips and sprinkles.",
+      image: "/images/WhatsApp Image 2026-12-29 at 9.43.32 AM.jpeg",
       popular: false,
       cta: "Ask about upgrades",
     },
     {
       id: "gift",
-      name: "Gift Box",
+      name: "Royal Nutty",
       price: prices.gift,
-      detail: "A customised gift box in a size that suits your occasion.",
-      image: "/images/product-3.jpg",
+      detail: "Sweetened dark chocolate coating with a rich hazelnut spread filling. Topped with dry fruits and crunchy wafers.",
+      image: "/images/WhatsApp Image 2026-12-29 at 9.43.33 AM.jpeg",
       popular: false,
       cta: "Customise a gift box",
-    },
-    {
-      id: "bulk",
-      name: "Party & Event Bulk Orders",
-      price: prices.bulk,
-      detail: "Make your gathering extra memorable with a batch to share.",
-      image: "/images/product-4.jpg",
-      popular: false,
-      cta: "Request a quote",
     },
   ],
   audiences: [
@@ -130,7 +118,7 @@ export const site = {
     "Friend groups",
     "Social media food trend followers",
   ],
-  deliveryAreas: ["TODO: add your delivery areas"],
+  deliveryAreas: ["Across Karachi"],
   orderChannels: [
     { title: "Instagram & TikTok", detail: "Find the latest drops and updates." },
     { title: "WhatsApp orders", detail: "Message us to choose your box." },
@@ -198,7 +186,7 @@ export const site = {
   stats: [
     { value: 100, suffix: "%", label: "fresh to order" },
     { value: 3, suffix: "", label: "premium nuts" },
-    { value: 350, prefix: "Rs ", label: "classic box" },
+    { value: 400, prefix: "Rs ", label: "classic box" },
   ],
 } as const;
 
