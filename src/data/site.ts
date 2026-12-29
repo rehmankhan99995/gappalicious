@@ -89,7 +89,7 @@ export const site = {
       detail: "Crispy golgappa shells coated in milk chocolate and filled with creamy Dairy Milk-flavoured chocolate. Finished with chocolate chips, sprinkles and a syrup drizzle.",
       image: "/images/WhatsApp Image 2026-12-29 at 9.43.31 AM.jpeg",
       popular: true,
-      cta: "Order classic box",
+      cta: "Order now",
     },
     {
       id: "premium",
@@ -98,7 +98,7 @@ export const site = {
       detail: "White chocolate coating with a light coconut filling. Topped with crushed coconut, white chips and sprinkles.",
       image: "/images/WhatsApp Image 2026-12-29 at 9.43.32 AM.jpeg",
       popular: false,
-      cta: "Ask about upgrades",
+      cta: "Order now",
     },
     {
       id: "gift",
@@ -107,7 +107,7 @@ export const site = {
       detail: "Sweetened dark chocolate coating with a rich hazelnut spread filling. Topped with dry fruits and crunchy wafers.",
       image: "/images/WhatsApp Image 2026-12-29 at 9.43.33 AM.jpeg",
       popular: false,
-      cta: "Customise a gift box",
+      cta: "Order now",
     },
   ],
   audiences: [

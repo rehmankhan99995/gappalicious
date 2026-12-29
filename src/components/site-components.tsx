@@ -595,7 +595,9 @@ export function PriceCard({
         </p>
         <div className="flex items-start justify-between gap-3">
           <h3 className="font-heading text-xl font-bold leading-tight text-choco-900">{product.name}</h3>
-          <span className="shrink-0 rounded-full bg-blush px-3 py-1 text-xs font-bold text-choco-900">{product.price}</span>
+          <span className="shrink-0 rounded-full bg-blush px-3 py-1 text-center text-xs font-bold leading-5 text-choco-900">
+            {product.price}<span className="block text-[9px] font-semibold">Pack of 6</span>
+          </span>
         </div>
         <p className="mt-3 flex-1 text-sm leading-6 text-charcoal/70">{product.detail}</p>
         <a
@@ -1111,7 +1113,7 @@ export default function LandingPage() {
               title="Three flavours, six in every box."
               description="Classic Choco Crunch is Rs 400. Coconut Dream and Royal Nutty are Rs 450 each."
             />
-            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            <div className=" grid gap-5 sm:grid-cols-2 xl:grid-cols-4 ">
               {site.products.map((product) => <PriceCard key={product.id} product={product} />)}
             </div>
             <p className="mt-6 text-center text-sm font-medium text-charcoal/65">Discounts for repeat &amp; bulk orders.</p>
@@ -1233,12 +1235,16 @@ export default function LandingPage() {
               <h3 className="mt-2 font-heading text-2xl font-bold sm:text-3xl">Join our social media contests.</h3>
               <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-choco-900/75">Follow along for fun chances to win treats, share your crunch and spread the chocolatey love.</p>
             </div>
-          </div>
-        </Section>
-        <Section id="reviews" className="bg-cream py-20 sm:py-24">
-          <div className="site-container">
-            <SectionHeading eyebrow="The word on the crunch" title="A little love from the Gappa gang." description="Sample content only — replace these with real customer feedback before publishing." />
-            <Testimonials />
+            <div className="mt-6 text-center">
+              <a
+                href={whatsappLink("Hi Gappalicious! I'd like to share my feedback.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="button-outline"
+              >
+                Share your feedback <MessageCircle size={16} aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </Section>
         <Section id="faq" className="bg-blush py-20 sm:py-24">
